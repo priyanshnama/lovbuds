@@ -2,12 +2,22 @@
 .DS_Store
 Thumbs.db
 .idea/
+*.iml
 *.swp
+*.swo
+*~
+
+# Tool caches and local assistant settings
+.animoria/
+**/.animoria/
+.claude/settings.local.json
+.claude/worktrees/
 
 # Secrets and local env (never commit)
 .env
 .env.*
 !.env.example
+.dev.vars
 *.pem
 *.p12
 *.keystore
@@ -15,3 +25,41 @@ Thumbs.db
 key.properties
 google-services.json
 GoogleService-Info.plist
+service-account*.json
+
+# Per-environment app config with real project values (keep only the examples)
+app/config/*.json
+!app/config/*.example.json
+
+# Flutter and mobile build output
+app/build/
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+app/.packages
+app/android/local.properties
+app/android/.gradle/
+app/android/.kotlin/
+app/android/**/GeneratedPluginRegistrant.*
+app/ios/Pods/
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/ios/Flutter/ephemeral/
+app/ios/**/xcuserdata/
+*.apk
+*.aab
+*.ipa
+*.dSYM.zip
+coverage/
+
+# Landing page tooling (Cloudflare Wrangler)
+.wrangler/
+landing/node_modules/
+
+# Supabase local development
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+supabase/.env.*
+
+# Node, if any script or tool needs it
+node_modules/

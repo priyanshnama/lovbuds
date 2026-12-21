@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Per-environment config with real project values (keep only the examples)
+/config/*.json
+!/config/*.example.json
+.vscode/

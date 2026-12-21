@@ -29,6 +29,20 @@ android {
         versionName = flutter.versionName
     }
 
+    // Two environments: dev (own app ID, installs next to prod) and prod.
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appName"] = "Lovbuds Dev"
+        }
+        create("prod") {
+            dimension = "env"
+            manifestPlaceholders["appName"] = "Lovbuds"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

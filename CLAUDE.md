@@ -14,7 +14,7 @@ Anonymous, letter-based connection app with 3 AI daily picks, for people aged 18
 - Anonymous on screen (handle only), verified behind the scenes (phone code, age check, selfie at the match step).
 - Letters free, up to 5,000 characters; AI daily picks, matching, photo reveal and chat paid. 7-day trial, then ₹299 a month, monthly only; paywall at the day-4 match step.
 - Bangalore only, ages 18 to 30, open waitlist, women join freely, men admitted while men stay at 55% or less (first 5 men by founders' choice).
-- Android and iOS from one codebase (Flutter recommended).
+- Android and iOS from one codebase (Flutter). Two environments, dev and prod, with flavors, separate app IDs and separate Supabase projects (see `app/README.md`).
 - Success is break-even on running costs; pitch for funding in parallel. 2027 cost estimates are assumptions, not quotes.
 - Data kept; users can delete (data erased 90 days after pressing delete, cancellable by logging in) or deactivate (deleted after 180 days with no login). Founders moderate, with an AI first pass.
 - Landing page collects nothing for now.
