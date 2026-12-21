@@ -28,3 +28,7 @@ Anonymous, letter-based connection app with 3 AI daily picks, for people aged 18
 - Transcripts of Hindi voice notes are rough; mark interpretations as interpreted.
 - Work through open design questions one at a time, with a recommended answer, and record each decision with its date in `docs/RESEARCH.md`.
 - Confirm before installing tools, requesting access or sending anything externally.
+
+## Deployment
+- `landing/` deploys automatically through Cloudflare Pages Git integration on every push to `main` (project `lovbuds`, root directory `landing`, no build command, output `.`), live at https://lovbuds.ganax.app (also lovbuds.pages.dev). Do not add GitHub Actions for it.
+- Cloudflare reads this private repo through its GitHub app on the `priyanshnama` account; a new repo needs access granted there first.
