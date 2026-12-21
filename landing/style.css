@@ -81,8 +81,7 @@ h1, h2 {
 
 /* narrower text blocks stay flush with the headings above them */
 .block > .intro,
-.block > .plain,
-.block > .faq {
+.block > .plain {
   max-width: 40rem;
   margin-left: max(0px, calc((100% - 56rem) / 2));
   margin-right: auto;
@@ -137,21 +136,6 @@ h1, h2 {
 }
 
 .plain li { margin-bottom: 0.7rem; }
-
-.faq { max-width: 40rem; }
-
-.faq h3 {
-  margin: 1.6rem 0 0.3rem;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-
-.faq h3:first-child { margin-top: 0; }
-
-.faq p {
-  margin: 0;
-  color: var(--muted);
-}
 
 footer {
   padding: 2rem 1.5rem;
