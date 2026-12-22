@@ -14,32 +14,42 @@
   </header>
 
   <main class="join">
-    <h1>Join the waitlist</h1>
-    <p class="lead">For people aged 18 to 30 in Bangalore. A few quick questions, about two minutes. Answer as many as you like; there are no right answers.</p>
-
     <form id="form" novalidate>
-      <label class="field">Email
-        <input type="email" name="email" autocomplete="email" required maxlength="254">
-      </label>
-      <label class="field">Age
-        <input type="number" name="age" inputmode="numeric" min="18" max="30" required>
-      </label>
-      <fieldset id="gender"><legend>I am</legend></fieldset>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <p id="count" class="count" aria-live="polite"></p>
+
+      <section class="step">
+        <h1 tabindex="-1">Join the waitlist</h1>
+        <p class="lead">For people aged 18 to 30 in Bangalore. About two minutes, and you can skip any question.</p>
+        <label class="field">Email
+          <input type="email" name="email" autocomplete="email" required maxlength="254">
+        </label>
+        <label class="field">Age
+          <input type="number" name="age" inputmode="numeric" min="18" max="30" required>
+        </label>
+        <fieldset id="gender" class="chips"><legend>I am</legend></fieldset>
+      </section>
 
       <div id="questions"></div>
+
+      <section class="step" hidden>
+        <h2 tabindex="-1">One last thing</h2>
+        <label class="choice">
+          <input type="checkbox" name="consent" required>
+          <span>I am 18 or older, and I agree that Lovbuds may store these answers and email me about joining.</span>
+        </label>
+        <p class="note">We use your answers only to invite you and to plan the launch. We do not sell them or show them to other people. They are stored with Cloudflare. To have them deleted, write to <a id="contact"></a>.</p>
+      </section>
 
       <label class="trap" aria-hidden="true">Website
         <input type="text" name="website" tabindex="-1" autocomplete="off">
       </label>
 
-      <label class="choice consent">
-        <input type="checkbox" name="consent" required>
-        <span>I am 18 or older, and I agree that Lovbuds may store these answers and email me about joining.</span>
-      </label>
-      <p class="note">We use your answers only to invite you and to plan the launch. We do not sell them or show them to other people. They are stored with Cloudflare. To have them deleted, write to <a id="contact"></a>.</p>
-
       <p id="error" class="error" role="alert"></p>
-      <button type="submit" class="button">Join the waitlist</button>
+      <div class="actions">
+        <button type="button" id="back" class="back">Back</button>
+        <button type="submit" id="next" class="button">Continue</button>
+      </div>
     </form>
 
     <div id="done" hidden>
@@ -48,10 +58,6 @@
     </div>
     <noscript><p class="error">Please turn on JavaScript to fill in this form.</p></noscript>
   </main>
-
-  <footer>
-    <p>Lovbuds is built by Ganax.</p>
-  </footer>
   <script type="module" src="join.js"></script>
 </body>
 </html>
