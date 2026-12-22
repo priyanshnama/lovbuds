@@ -1,6 +1,8 @@
 # Lovbuds landing page
 
-Static "coming soon" page (`index.html`) and a waitlist form (`join.html`). No analytics, cookies, external fonts or scripts. The wording talks about the audience and the feeling only, not how the app works.
+Static "coming soon" page (`index.html`) and a waitlist form (`join.html`), following `../design/DESIGN.md`. No analytics or cookies. The only outside requests are the three fonts from Google Fonts, as the design language specifies. The wording talks about the audience and the feeling only, not how the app works.
+
+`tokens.css` is a copy of `../design/build/tokens.css`, and `img/` holds copies from `../design/logo` and `../design/assets`, because Cloudflare deploys only this folder. Copy them again after changing the design.
 
 ## Waitlist
 - Questions live in `questions.js`, used by both the page and the save function.

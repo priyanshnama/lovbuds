@@ -5,29 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Join the waitlist – Lovbuds</title>
   <meta name="description" content="Join the Lovbuds waitlist. Opening soon in small batches in Bangalore, for ages 18 to 30.">
-  <meta name="theme-color" content="#14121a">
+  <meta name="theme-color" content="#FFF8EF">
+  <meta property="og:title" content="Join the waitlist – Lovbuds">
+  <meta property="og:description" content="Join the Lovbuds waitlist. Opening soon in small batches in Bangalore, for ages 18 to 30.">
+  <meta property="og:image" content="https://lovbuds.ganax.app/img/social-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=DM+Sans:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="/">Lovbuds</a>
-  </header>
+  <main class="screen">
+    <a class="brand" href="/"><img src="img/icon.svg" alt=""><span>lovbuds</span></a>
 
-  <main class="join">
     <form id="form" novalidate>
-      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-      <p id="count" class="count" aria-live="polite"></p>
+      <div class="bar">
+        <button type="button" id="back" class="icon-btn" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="img/icons.svg#back"/></svg></button>
+        <div class="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuenow="0"><i id="fill"></i></div>
+        <span id="count" class="count" aria-live="polite"></span>
+      </div>
 
       <section class="step">
         <h1 tabindex="-1">Join the waitlist</h1>
-        <p class="lead">For people aged 18 to 30 in Bangalore. About two minutes, and you can skip any question.</p>
-        <label class="field">Email
-          <input type="email" name="email" autocomplete="email" required maxlength="254">
-        </label>
-        <label class="field">Age
-          <input type="number" name="age" inputmode="numeric" min="18" max="30" required>
-        </label>
-        <fieldset id="gender" class="chips"><legend>I am</legend></fieldset>
+        <p class="muted">For people aged 18 to 30 in Bangalore. About two minutes, and you can skip any question.</p>
+        <div>
+          <label class="label" for="email">Email</label>
+          <input class="field" type="email" id="email" name="email" autocomplete="email" required maxlength="254" aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div>
+          <label class="label" for="age">Age</label>
+          <input class="field" type="number" id="age" name="age" inputmode="numeric" min="18" max="30" required aria-describedby="age-error">
+          <p class="error" id="age-error"></p>
+        </div>
+        <fieldset id="gender" aria-describedby="gender-error"><legend>I am</legend></fieldset>
+        <p class="error" id="gender-error"></p>
       </section>
 
       <div id="questions"></div>
@@ -35,28 +51,32 @@
       <section class="step" hidden>
         <h2 tabindex="-1">One last thing</h2>
         <label class="choice">
-          <input type="checkbox" name="consent" required>
+          <input type="checkbox" name="consent" required aria-describedby="consent-error">
           <span>I am 18 or older, and I agree that Lovbuds may store these answers and email me about joining.</span>
         </label>
-        <p class="note">We use your answers only to invite you and to plan the launch. We do not sell them or show them to other people. They are stored with Cloudflare. To stop spam, we also keep a scrambled form of your network address for about an hour. To have them deleted, write to <a id="contact"></a>.</p>
+        <p class="error" id="consent-error"></p>
+        <p class="note">We use your answers only to invite you and to plan the launch. We do not sell them or show them to other people. They are stored with Cloudflare. To stop spam, we also keep a scrambled form of your network address for about an hour. To have your answers deleted, write to <a id="contact"></a>.</p>
       </section>
 
       <label class="trap" aria-hidden="true">Website
         <input type="text" name="website" tabindex="-1" autocomplete="off">
       </label>
 
-      <p id="error" class="error" role="alert"></p>
       <div class="actions">
-        <button type="button" id="back" class="back">Back</button>
-        <button type="submit" id="next" class="button">Continue</button>
+        <p id="failed" class="notice bad" role="alert" hidden></p>
+        <p id="sending" class="status" role="status" hidden><span class="spinner"></span>Saving your place.</p>
+        <button type="submit" id="next" class="btn">Next</button>
+        <button type="button" id="skip" class="btn text">Skip this one</button>
       </div>
     </form>
 
-    <div id="done" hidden>
-      <h2>You are on the list.</h2>
-      <p>We open in small batches and will email you when it is your turn.</p>
+    <div id="done" class="empty" hidden>
+      <img src="img/bubbles.svg" alt="">
+      <h2 tabindex="-1">You are on the list</h2>
+      <p class="muted">We open in small batches. We will email you when your place is ready.</p>
+      <a class="btn second" href="/">Back to home</a>
     </div>
-    <noscript><p class="error">Please turn on JavaScript to fill in this form.</p></noscript>
+    <noscript><p class="notice bad">Please turn on JavaScript to fill in this form.</p></noscript>
   </main>
   <script type="module" src="join.js"></script>
 </body>
