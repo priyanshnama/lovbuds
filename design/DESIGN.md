@@ -69,7 +69,7 @@ Keep clear space of a quarter of the icon's width on all sides. Smallest size is
 - Sentence case everywhere. No all-caps blocks. Nothing under 14 px.
 - Lines of reading text stay under 640 px wide.
 
-All three are free Google Fonts. In the app, bundle the font files instead of fetching them at run time.
+All three come from fonts.google.com; no font files are kept in the repo. Web pages link to Google Fonts. The Flutter app uses the `google_fonts` package, which downloads each font on first use and caches it, so the very first offline launch shows the system font.
 
 ## 6. Shape, space, depth, motion
 
