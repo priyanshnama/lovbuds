@@ -84,6 +84,21 @@ legend { padding: 0; margin-bottom: var(--lb-space-md); font-weight: 600; }
 .actions { position: sticky; bottom: 0; margin-top: auto; display: flex; flex-direction: column; gap: var(--lb-space-xs); padding: var(--lb-space-md) 0 max(var(--lb-space-lg), env(safe-area-inset-bottom)); background: var(--lb-cream); }
 .trap { position: absolute; left: -9999px; }
 .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--lb-space-lg); padding-bottom: var(--lb-space-3xl); }
-.empty img { width: 200px; }
+.empty .done-art { width: 200px; }
 .empty h2 { font-size: 28px; line-height: 1.25; }
+/* Motion (playful screens only). The loops stop by themselves within a few seconds. */
+.hero-text > * { animation: rise var(--lb-motion-slow) var(--lb-easing) both; }
+.hero-text > :nth-child(2) { animation-delay: 80ms; }
+.hero-text > :nth-child(3) { animation-delay: 160ms; }
+.bubbles { overflow: visible; }
+.bubbles path { transform-box: fill-box; transform-origin: 20% 90%; }
+.bubbles .one { animation: pop var(--lb-motion-slow) var(--lb-easing) both, drift 2.4s ease-in-out 500ms 2; }
+.bubbles .two { animation: pop var(--lb-motion-slow) var(--lb-easing) 200ms both, drift 2.4s ease-in-out 900ms 2; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.85); } }
+@keyframes drift { 50% { translate: 0 -2px; } }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--lb-motion-slow) var(--lb-easing), transform var(--lb-motion-slow) var(--lb-easing); }
+.reveal.in { opacity: 1; transform: none; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn { transition: opacity var(--lb-motion-fast) var(--lb-easing), transform var(--lb-motion-fast) var(--lb-easing); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
