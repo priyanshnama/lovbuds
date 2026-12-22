@@ -98,7 +98,7 @@ Built under the Ganax studio. Status as of 2026-12-20: concept settled, nothing 
 - Database, storage, chat, server code and scheduled jobs: Supabase, separate dev and prod projects, free plan to start; prod moves to Pro when it outgrows the free limits or payments start. Daily database export while on the free plan.
 - Phone-code login and push notifications: Firebase (Authentication and Cloud Messaging).
 - AI for letter screening and pick reasons: Gemini's free tier (Flash-Lite) in dev, with made-up letters only. Prod model not yet decided; a small, low-cost one.
-- Selfie liveness check: a paid vendor (not yet chosen).
+- Selfie liveness check: a paid vendor in prod (to be decided later). Faked pass or fail in dev.
 - Subscriptions: Google Play and Apple billing through RevenueCat.
 - Still open: prod AI model, which selfie vendor.
 - Hosted at `lovbuds.ganax.app` for now; register `lovbuds.com` and `.app` when possible.
