@@ -92,11 +92,15 @@ Built under the Ganax studio. Status as of 2026-12-20: concept settled, nothing 
 - **Funding:** the founders look for online pitching platforms and competitions; break-even stays the rule until funding arrives.
 - **Costs counted:** backend and database, AI, SMS one-time codes, selfie checks, Google Play and Apple developer accounts, domains, legal.
 
-## 5. Technology (decided and recommended)
+## 5. Technology (base decided 2026-12-22)
 
-- One shared codebase for Android and iOS; Flutter recommended.
-- Backend and database: Supabase Pro was used for the budget (not yet chosen as final).
-- AI: the smallest current model for letter screening and pick reasons, to keep cost per user low.
+- One shared codebase for Android and iOS: Flutter.
+- Database, storage, chat, server code and scheduled jobs: Supabase, separate dev and prod projects, free plan to start; prod moves to Pro when it outgrows the free limits or payments start. Daily database export while on the free plan.
+- Phone-code login and push notifications: Firebase (Authentication and Cloud Messaging).
+- AI for letter screening and pick reasons: Gemini's free tier (Flash-Lite) in dev, with made-up letters only. Prod model not yet decided; a small, low-cost one.
+- Selfie liveness check: a paid vendor (not yet chosen).
+- Subscriptions: Google Play and Apple billing through RevenueCat.
+- Still open: prod AI model, which selfie vendor.
 - Hosted at `lovbuds.ganax.app` for now; register `lovbuds.com` and `.app` when possible.
 
 ## 5b. Look and feel
