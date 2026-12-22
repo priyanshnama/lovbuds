@@ -1,12 +1,12 @@
 # Lovbuds
 
-Anonymous, letter-based connection app with 3 AI daily picks, for people aged 18 to 30 in Bangalore, aimed at people who were hurt or lost trust in dating. Romance is possible but not the headline. Built under **Ganax**, which is the studio (house), not the app's name. Status (2026-12-21): research and design, plus a static landing page. Nothing else built or validated.
+Anonymous, letter-based connection app with 3 AI daily picks, for people aged 18 to 30 in Bangalore, aimed at people who were hurt or lost trust in dating. Romance is possible but not the headline. Built under **Ganax**, which is the studio (house), not the app's name. Status (2026-12-21): research and design, plus a landing page with a waitlist form. Nothing else built or validated.
 
 ## Layout
 - `docs/RESEARCH.md`: research and every decision (section "Decisions so far"), with reasoning, sources and risks.
 - `docs/FEATURES.md`: the features and mode of the app, v1 and later.
-- `landing/`: static page, collects nothing, deployed from this folder.
-- `app/`, `supabase/`, `scripts/`: placeholders for later.
+- `landing/`: static page plus the `/join` waitlist form and its save function, deployed from this folder.
+- `app/`: empty Flutter app. `scripts/`: the waitlist database schema. `supabase/`: placeholder.
 - Read both docs before answering product questions. When a decision changes, update `docs/RESEARCH.md` first, then `docs/FEATURES.md`.
 
 ## Key decisions (details in docs/RESEARCH.md)
@@ -17,7 +17,7 @@ Anonymous, letter-based connection app with 3 AI daily picks, for people aged 18
 - Android and iOS from one codebase (Flutter). Two environments, dev and prod, with flavors, separate app IDs and separate Supabase projects (see `app/README.md`).
 - Success is break-even on running costs; pitch for funding in parallel. 2027 cost estimates are assumptions, not quotes.
 - Data kept; users can delete (data erased 90 days after pressing delete, cancellable by logging in) or deactivate (deleted after 180 days with no login). Founders moderate, with an AI first pass.
-- Landing page collects nothing for now.
+- The landing page has a waitlist form at `/join` (email, age, gender, 8 questions), stored in Cloudflare D1.
 
 ## Standing rules
 - Ganax is the studio. Never present it as the app's name.

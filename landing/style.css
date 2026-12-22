@@ -145,3 +145,52 @@ footer {
 }
 
 footer p { margin: 0; }
+
+/* Waitlist form */
+a.brand { text-decoration: none; }
+a { color: var(--accent); }
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:disabled { opacity: 0.6; cursor: wait; }
+.join { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+.join h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0 0 1rem; }
+.field { display: block; margin-bottom: 1.25rem; }
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+fieldset { border: 0; margin: 0 0 2rem; padding: 0; }
+legend { padding: 0; margin-bottom: 0.6rem; font-weight: 600; }
+.choice {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.choice:has(input:checked) { border-color: var(--accent); background: var(--card); }
+.choice input { accent-color: var(--accent); margin-top: 0.35rem; }
+.consent { margin-top: 1rem; }
+.note { font-size: 0.9rem; color: var(--muted); }
+.error { color: #ffb4a9; min-height: 1.5rem; }
+.trap { position: absolute; left: -9999px; }

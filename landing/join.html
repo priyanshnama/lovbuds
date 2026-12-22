@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the waitlist – Lovbuds</title>
+  <meta name="description" content="Join the Lovbuds waitlist. Opening soon in small batches in Bangalore, for ages 18 to 30.">
+  <meta name="theme-color" content="#14121a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Lovbuds</a>
+  </header>
+
+  <main class="join">
+    <h1>Join the waitlist</h1>
+    <p class="lead">For people aged 18 to 30 in Bangalore. Eight quick questions, about two minutes. There are no right answers.</p>
+
+    <form id="form" novalidate>
+      <label class="field">Email
+        <input type="email" name="email" autocomplete="email" required maxlength="254">
+      </label>
+      <label class="field">Age
+        <input type="number" name="age" inputmode="numeric" min="18" max="30" required>
+      </label>
+      <fieldset id="gender"><legend>I am</legend></fieldset>
+
+      <div id="questions"></div>
+
+      <label class="trap" aria-hidden="true">Website
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label>
+
+      <label class="choice consent">
+        <input type="checkbox" name="consent" required>
+        <span>I am 18 or older, and I agree that Lovbuds may store these answers and email me about joining.</span>
+      </label>
+      <p class="note">We use your answers only to invite you and to plan the launch. We do not sell them or show them to other people. They are stored with Cloudflare. To have them deleted, write to <a id="contact"></a>.</p>
+
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit" class="button">Join the waitlist</button>
+    </form>
+
+    <div id="done" hidden>
+      <h2>You are on the list.</h2>
+      <p>We open in small batches and will email you when it is your turn.</p>
+    </div>
+    <noscript><p class="error">Please turn on JavaScript to fill in this form.</p></noscript>
+  </main>
+
+  <footer>
+    <p>Lovbuds is built by Ganax.</p>
+  </footer>
+  <script type="module" src="join.js"></script>
+</body>
+</html>

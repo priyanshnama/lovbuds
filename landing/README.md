@@ -1,6 +1,13 @@
 # Lovbuds landing page
 
-Static "coming soon" page (`index.html`, `style.css`). It collects nothing: no form, no analytics, no cookies, no external fonts or scripts (decision of 2026-12-21, see `docs/RESEARCH.md`). The wording talks about the audience and the feeling only, not how the app works.
+Static "coming soon" page (`index.html`) and a waitlist form (`join.html`). No analytics, cookies, external fonts or scripts. The wording talks about the audience and the feeling only, not how the app works.
+
+## Waitlist
+- Questions live in `questions.js`, used by both the page and the save function.
+- `functions/api/waitlist.js` saves one entry per email (a repeat is ignored).
+- Storage: Cloudflare D1 database `lovbuds-waitlist`, bound to the Pages project as `DB`, table in `../scripts/waitlist-schema.sql`. Without the binding the form says sign-ups are not open.
+- Spam protection is a hidden trap field only; there is no rate limit.
+- Read entries in the Cloudflare dashboard: D1, `lovbuds-waitlist`, Console: `SELECT * FROM waitlist;`
 
 ## Deploy (Cloudflare Pages)
 - Connect this repo; set **Root directory** to `landing`, no build command, output directory `.`
@@ -8,5 +15,5 @@ Static "coming soon" page (`index.html`, `style.css`). It collects nothing: no f
 
 ## Preview locally
 ```bash
-cd landing && python3 -m http.server 8080
+cd landing && python3 -m http.server 8080   # pages only; saving the form needs Cloudflare
 ```
