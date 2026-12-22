@@ -6,7 +6,7 @@ Static "coming soon" page (`index.html`) and a waitlist form (`join.html`). No a
 - Questions live in `questions.js`, used by both the page and the save function.
 - `functions/api/waitlist.js` saves the person in `signups` and one row per answered question in `signup_answers` (every question is optional; a repeat email is ignored).
 - Storage: Cloudflare D1 database `lovbuds-waitlist`, bound to the Pages project as `DB`, tables in `../scripts/waitlist-schema.sql`. Without the binding the form says sign-ups are not open.
-- Spam protection is a hidden trap field only; there is no rate limit.
+- Spam protection: a hidden trap field, and 10 submission attempts an hour per network (table `rate_limits`; `DELETE FROM rate_limits;` clears it).
 - Read entries in the Cloudflare dashboard: D1, `lovbuds-waitlist`, Console: `SELECT * FROM signups;` or, with answers, `SELECT * FROM signups LEFT JOIN signup_answers USING (email);`
 
 ## Deploy (Cloudflare Pages)

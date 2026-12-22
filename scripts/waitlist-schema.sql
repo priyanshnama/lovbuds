@@ -17,3 +17,10 @@ CREATE TABLE IF NOT EXISTS signup_answers (
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (email, question)
 );
+-- Recent submission attempts, for the rate limit. `network` is a hash of the
+-- sender's IP address; rows older than an hour are removed.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  network TEXT NOT NULL,
+  at      INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS rate_limits_network ON rate_limits (network, at);

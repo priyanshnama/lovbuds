@@ -5,10 +5,47 @@ import { QUESTIONS, GENDERS, MIN_AGE, MAX_AGE } from "../../questions.js";
 const reply = (status, body) => Response.json(body, { status });
 const bad = (error) => reply(400, { error });
 
+// Attempts allowed from one network per hour. Kept generous because mobile
+// carriers, offices and colleges put many people behind one address.
+const LIMIT = 10;
+const WINDOW_SECONDS = 3600;
+
+// The IP address, hashed. IPv6 is cut to its first four groups (/64), since one
+// connection can use any address inside that block.
+async function networkKey(ip) {
+  let network = ip;
+  if (ip.includes(":")) {
+    const [head, tail = ""] = ip.split("::");
+    const left = head ? head.split(":") : [];
+    const right = tail ? tail.split(":") : [];
+    const zeros = ip.includes("::") ? Array(Math.max(0, 8 - left.length - right.length)).fill("0") : [];
+    network = [...left, ...zeros, ...right].slice(0, 4).join(":");
+  }
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(network));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Records the attempt and returns true, or returns false if the limit is used up.
+async function allow(db, ip) {
+  const now = Math.floor(Date.now() / 1000);
+  const [, added] = await db.batch([
+    db.prepare("DELETE FROM rate_limits WHERE at <= ?1").bind(now - WINDOW_SECONDS),
+    db.prepare(
+      `INSERT INTO rate_limits (network, at)
+       SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM rate_limits WHERE network = ?1) < ?3`,
+    ).bind(await networkKey(ip), now, LIMIT),
+  ]);
+  return added.meta.changes > 0;
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return reply(503, { error: "Sign-ups are not open yet. Please try later." });
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) {
     return bad("Unsupported request.");
+  }
+
+  if (!(await allow(env.DB, request.headers.get("cf-connecting-ip") || "unknown"))) {
+    return reply(429, { error: "Too many tries from your network. Please try again in an hour." });
   }
 
   const raw = await request.text();
