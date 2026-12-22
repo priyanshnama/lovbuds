@@ -77,7 +77,7 @@ All three are free Google Fonts. In the app, bundle the font files instead of fe
 - Spacing steps (proposed): 4, 8, 12, 16, 24, 40, 64. Screen side padding 24.
 - Flat: no shadows. Separate with fill or a 1 px `line` border.
 - Motion (proposed): 150 ms for feedback, 250 ms for transitions, 400 ms for a moment such as a match. Ease out, no bounce on calm screens. Respect reduce motion.
-- Icons: simple line icons, about 2 px stroke, round caps. No emoji as icons.
+- Icons: simple line icons, 2 px stroke, round caps, 24 px. No emoji as icons. Web: `assets/icons.svg`. Flutter: the built-in rounded outline Material icons (for example `Icons.mail_outline_rounded`). Draw a missing one in the same style and add it to the sprite.
 - Illustration: flat overlapping shapes in the pastels, built from the two bubbles. No stock photos of couples, no hearts as decoration, no faces on shapes.
 
 ## 7. Components
@@ -96,6 +96,14 @@ All three are free Google Fonts. In the app, bundle the font files instead of fe
 | Empty state | One shape, one plain sentence, one next step |
 
 Every control needs default, pressed, disabled and focused states. Disabled is 40% opacity and is never the only explanation.
+
+Navigation: a back button and centred title on inner screens, with report on the right where another person's words show. Main tabs are Letters, Today and Chats (proposed). Sheets come from the bottom for report and block. Chat: their messages white on the left, yours lavender tint on the right. Choices are full-width rows with a plum border when selected. All of these are drawn in `examples/`.
+
+Settings and lists use full-width rows and need no main button. Destructive actions are the last item, as red text on the screen and a red button only inside a confirmation sheet, where the safe choice comes first. `error` is for failures and destructive actions only. Notices always carry an icon.
+
+Every screen that waits or can fail needs both states: a spinner with a plain sentence, and a failure that says what to do next (`examples/states.html`). Camera steps use an oval frame, one instruction and a way out.
+
+"One main action" means at most one. Opening a delete confirmation from settings switches to the calm level.
 
 ## 8. Layout
 
@@ -147,4 +155,5 @@ Error and warning colours, spacing and motion scales, dark mode, illustration ar
 
 ## Change log
 
+- 2026-12-22: added reference screens, component sheet, form and navigation styles, icons and image assets (proposed until reviewed).
 - 2026-12-22: first version. Direction, logo, tagline, colour roles, type and corner radii approved.

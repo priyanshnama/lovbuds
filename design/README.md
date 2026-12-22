@@ -10,6 +10,31 @@ The base for every Lovbuds screen, web page, email or graphic. It is written so 
 4. Use the logo files in [logo/](logo/). Never redraw the logo.
 5. Run the checklist at the end of DESIGN.md before calling the work done.
 
+## Making something new
+
+Works with Claude Code, or any AI that can read these files. Paste this, with the last line filled in:
+
+> Read design/README.md, design/DESIGN.md and design/tokens.json, then the closest page in design/examples/. Read docs/FEATURES.md for how the product works. Follow the design rules exactly and do not invent colours, fonts or features. Make: [describe the screen or page].
+
+For a chat tool that cannot read a folder, attach `DESIGN.md`, `tokens.json`, `examples/base.css` and the closest example page.
+
+| You want | Start from |
+|---|---|
+| Signup or onboarding step | `examples/welcome.html`, `examples/question.html` |
+| Letter reading or writing | `examples/letter.html`, `examples/write.html` |
+| People and picks | `examples/picks.html`, `examples/empty.html` |
+| A serious choice | `examples/day4.html`, `examples/report.html` |
+| Chat | `examples/chat.html` |
+| Plan or payment | `examples/paywall.html` |
+| Settings and account | `examples/settings.html`, `examples/confirm.html` |
+| Camera check | `examples/selfie.html` |
+| Loading and failure | `examples/states.html` |
+| Waiting or success | `examples/waitlist.html` |
+| Web page | `examples/web.html` (with `examples/base.css`) |
+| Any control | `examples/components.html` |
+
+For Flutter, the examples show layout and behaviour; take styles from `build/lovbuds_theme.dart`. If a new pattern is needed, build it from the tokens, add it to `examples/` and describe it in `DESIGN.md`, so the next one matches.
+
 ## Files
 
 | Path | What it holds |
@@ -18,8 +43,9 @@ The base for every Lovbuds screen, web page, email or graphic. It is written so 
 | `tokens.json` | The only place values are defined |
 | `build.py` | Generates `build/` and checks text contrast |
 | `build/` | Generated CSS variables and Flutter theme. Do not edit |
-| `logo/` | Icon (rounded and square) and one-colour marks |
-| `examples/` | Reference pages: welcome, letter, daily picks, web page |
+| `logo/` | Icon (rounded and square), bubbles and one-colour marks |
+| `assets/` | Ready PNGs (app icons, favicon, lockups, social share image) and `icons.svg` |
+| `examples/` | Reference screens, a web page, the component sheet and `base.css` |
 | `share/` | PDF summary for people without access to the project, and its source page |
 
 ## Changing the language
