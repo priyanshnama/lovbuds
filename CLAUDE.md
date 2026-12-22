@@ -3,6 +3,7 @@
 Anonymous, letter-based connection app with 3 AI daily picks, for people aged 18 to 30 in Bangalore, aimed at people who were hurt or lost trust in dating. Romance is possible but not the headline. Built under **Ganax**, which is the studio (house), not the app's name. Status (2026-12-21): research and design, plus a landing page with a waitlist form. Nothing else built or validated.
 
 ## Layout
+- `design/`: the design language. **Before making or changing any screen, web page or graphic, read `design/README.md` and follow it.** The current landing page and app theme predate it.
 - `docs/RESEARCH.md`: research and every decision (section "Decisions so far"), with reasoning, sources and risks.
 - `docs/FEATURES.md`: the features and mode of the app, v1 and later.
 - `landing/`: static page plus the `/join` waitlist form and its save function, deployed from this folder.

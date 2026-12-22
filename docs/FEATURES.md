@@ -99,6 +99,10 @@ Built under the Ganax studio. Status as of 2026-12-20: concept settled, nothing 
 - AI: the smallest current model for letter screening and pick reasons, to keep cost per user low.
 - Hosted at `lovbuds.ganax.app` for now; register `lovbuds.com` and `.app` when possible.
 
+## 5b. Look and feel
+
+- Design language settled 2026-12-22: see [design/](../design/README.md). Not yet applied to the landing page or app.
+
 ## 6. Still open
 
 - Exact names of the seven letter tags.
