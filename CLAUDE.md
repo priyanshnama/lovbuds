@@ -6,7 +6,7 @@ Anonymous, letter-based connection app with 3 AI daily picks, for people aged 18
 - `design/`: the design language. **Before making or changing any screen, web page or graphic, read `design/README.md` and follow it.** The current landing page and app theme predate it.
 - `docs/RESEARCH.md`: research and every decision (section "Decisions so far"), with reasoning, sources and risks.
 - `docs/FEATURES.md`: the features and mode of the app, v1 and later.
-- `landing/`: static page plus the `/join` waitlist form and its save function, deployed from this folder.
+- `landing/`: static page plus the `/join` waitlist form and its save function, deployed from this folder. Notes in `docs/WEBSITE.md`; do not put notes or docs in `landing/`, everything there is public.
 - `app/`: empty Flutter app. `scripts/`: the waitlist database schema. `supabase/`: placeholder.
 - Read both docs before answering product questions. When a decision changes, update `docs/RESEARCH.md` first, then `docs/FEATURES.md`.
 
