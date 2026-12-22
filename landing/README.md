@@ -4,6 +4,9 @@ Static "coming soon" page (`index.html`) and a waitlist form (`join.html`), foll
 
 `tokens.css` is a copy of `../design/build/tokens.css`, and `img/` holds copies from `../design/logo` and `../design/assets`, because Cloudflare deploys only this folder. Copy them again after changing the design.
 
+## Caching
+The `ganax.app` zone keeps CSS and scripts in browsers for 4 hours. After changing `style.css`, `tokens.css` or `join.js`, raise the `?v=` number where `index.html` and `join.html` link to them.
+
 ## Waitlist
 - Questions live in `questions.js`, used by both the page and the save function.
 - `functions/api/waitlist.js` saves the person in `signups` and one row per answered question in `signup_answers` (every question is optional; a repeat email is ignored).
