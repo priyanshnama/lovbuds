@@ -11,7 +11,7 @@ const contact = document.getElementById("contact");
 contact.textContent = CONTACT;
 contact.href = `mailto:${CONTACT}`;
 
-function addChoices(fieldset, name, options) {
+function addChoices(fieldset, name, options, required = false) {
   for (const option of options) {
     const label = document.createElement("label");
     label.className = "choice";
@@ -19,7 +19,7 @@ function addChoices(fieldset, name, options) {
     input.type = "radio";
     input.name = name;
     input.value = option;
-    input.required = true;
+    input.required = required;
     const text = document.createElement("span");
     text.textContent = option;
     label.append(input, text);
@@ -27,7 +27,7 @@ function addChoices(fieldset, name, options) {
   }
 }
 
-addChoices(document.getElementById("gender"), "gender", GENDERS);
+addChoices(document.getElementById("gender"), "gender", GENDERS, true);
 QUESTIONS.forEach((q, i) => {
   const fieldset = document.createElement("fieldset");
   const legend = document.createElement("legend");

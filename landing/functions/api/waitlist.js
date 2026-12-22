@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: POST /api/waitlist. Saves one entry per email to D1.
+// Cloudflare Pages Function: POST /api/waitlist. Saves one row per answer to D1.
 // The database is bound to this project as `DB` (see scripts/waitlist-schema.sql).
 import { QUESTIONS, GENDERS, MIN_AGE, MAX_AGE } from "../../questions.js";
 
@@ -35,20 +35,27 @@ export async function onRequestPost({ request, env }) {
   if (!GENDERS.includes(data.gender)) return bad("Choose your gender.");
   if (data.consent !== true) return bad("Please tick the consent box.");
 
-  const answers = [];
+  // Every question is optional. An answer that is given must be one of the options.
+  const answered = [];
   for (const q of QUESTIONS) {
     const answer = data[q.id];
-    if (!q.options.includes(answer)) return bad(`Please answer: ${q.text}`);
-    answers.push(answer);
+    if (answer === undefined) continue;
+    if (!q.options.includes(answer)) return bad(`Please answer again: ${q.text}`);
+    answered.push([q.text, answer]);
   }
+  // No answers still has to record the sign-up.
+  const rows = answered.length ? answered : [[null, null]];
 
-  const columns = ["email", "age", "gender", ...QUESTIONS.map((q) => q.id)];
-  // A repeat email is ignored, so nobody can overwrite another person's answers,
-  // and the reply is the same so the form does not reveal who has signed up.
+  // One statement, so it is all or nothing. A repeat email adds nothing, so
+  // nobody can change another person's answers, and the reply is the same so
+  // the form does not reveal who has signed up.
   await env.DB.prepare(
-    `INSERT OR IGNORE INTO waitlist (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`,
+    `INSERT INTO waitlist_answers (email, age, gender, question, answer)
+     SELECT ?1, ?2, ?3, column1, column2
+     FROM (VALUES ${rows.map((_, i) => `(?${i * 2 + 4}, ?${i * 2 + 5})`).join(", ")})
+     WHERE NOT EXISTS (SELECT 1 FROM waitlist_answers WHERE email = ?1)`,
   )
-    .bind(email, age, data.gender, ...answers)
+    .bind(email, age, data.gender, ...rows.flat())
     .run();
 
   return reply(200, { ok: true });
