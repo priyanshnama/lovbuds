@@ -16,7 +16,7 @@ Built under the Ganax studio. Status as of 2026-12-20: concept settled, nothing 
 ## 2. Features in v1
 
 ### 2.1 Joining
-- **Open waitlist from day one.** Anyone can sign up for the waitlist at once.
+- **Open waitlist from day one.** Anyone can sign up for the waitlist at once. Web sign-ups are not linked to app accounts; the in-app queue is ordered by when a person joined in the app.
 - **Verification before use:** phone number one-time code and an age check (18 or over) before sending or receiving any letter.
 - **Gender balance gate:**
   - Women, non-binary and other users join any time with no cap.
@@ -25,13 +25,14 @@ Built under the Ganax studio. Status as of 2026-12-20: concept settled, nothing 
   - The first 5 men (chosen by the founders) get in before any women join; the strict rule applies from the 6th man.
   - Waiting men are let in in the order they joined and are notified.
   - The waitlist link is shared with women first.
-- **Signup questions (8, tappable, about 2 minutes):** what you are looking for; a free evening; weekend energy; planned or spontaneous; how you like to talk; interests (up to 5 of about 20); importance of shared language or background (soft preference only); one thing you will not compromise on. To add: one question on what you hope for after what happened.
+- **Signup questions (10, tappable, about 2 minutes):** what you are looking for; a free evening; weekend energy; planned or spontaneous; how you like to talk; interests (up to 5 of about 20); importance of shared language or background (soft preference only); one thing you will not compromise on. Also (9) who would you like to meet: women, men, non-binary people, any number of them; (10) what ages, a range within 18 to 30, pre-filled at 3 years either side of your own. Both can be changed in settings. To add: one question on what you hope for after what happened.
 
 ### 2.2 Letters (free)
 - Write 1 letter a day, 150 to 5,000 characters (maximum set by Priyansh 2026-12-21), with one tag from seven tags.
 - Receive up to 3 letters a day, from the tags you choose (pick up to 3 tags to receive).
 - Letters are delivered at random to people who chose that tag, any gender.
 - A letter stays on a profile for 24 hours, then moves on. It is never redelivered to the same person.
+- Each letter has hidden health points: passing on lowers them, interaction raises them, and at 0 or below the letter stops travelling. It starts at 7 (highest 10): no response in 24 hours or "Let it pass" takes 1, a reply adds 3. A replied letter keeps travelling, each reply opening its own private conversation. A report pauses it until reviewed, and every letter ends after 30 days.
 - A reply opens a thread. Both sides stay anonymous (handle only).
 - The 4 days run from the first reply. On day 4 each side chooses "match" or "friend". A match needs both sides.
 - "Friend" stays free. If nobody replies for 48 hours, the thread closes quietly with no notification.
@@ -40,10 +41,13 @@ Built under the Ganax studio. Status as of 2026-12-20: concept settled, nothing 
 ### 2.3 AI daily picks (paid after the trial)
 - Up to 3 people a day, shown anonymously: handle, a few answers, a one-line reason that quotes real overlap from the signup answers, no photo.
 - Hard filters that are never broken: compatible intent, age range both ways, gender preference both ways, city or distance.
+- Compatible intent: Casual sees Casual and Not sure; Relationship sees Relationship and Not sure; Not sure sees Casual, Relationship and Not sure; Just company sees only Just company.
 - The AI ranks within those filters and writes the reason.
 - Fewer than 3 when that is all that fits; never padded with weak matches. A short or empty day gets a plain, friendly message pointing to letters.
 - Someone already seen or skipped does not return.
+- If you like someone, you appear in their next picks (inside their 3, without saying you liked them), if the hard filters allow and they have not already seen you.
 - Mutual like reveals photos and opens chat.
+- A photo is asked for, and required, before a person's first like or "match"; not at signup.
 - The app logs how many days each user got a full 3 picks (this gates opening a second city).
 
 ### 2.4 Match, photo reveal and chat
@@ -59,7 +63,7 @@ Built under the Ganax studio. Status as of 2026-12-20: concept settled, nothing 
 - Not in v1: student price, weekly plan.
 
 ### 2.6 Safety and moderation
-- Letters are screened automatically before delivery. No phone numbers, handles, links or UPI IDs in letters.
+- Letters, and every message before a match, are screened automatically before delivery; chats after a match only if reported. No phone numbers, handles, links or UPI IDs in letters.
 - One-tap report and block on every letter and chat; the sender stays anonymous to the recipient.
 - Repeat offenders are suspended; the verified phone number (stored hashed) blocks easy re-signup.
 - Recipients can limit incoming letters to verified accounts of chosen genders.
