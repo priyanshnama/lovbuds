@@ -144,33 +144,44 @@ If screening fails or the AI limit is hit, the letter stays in `screening` and i
 
 ## 3. Frontend low-level design
 
-### 3.1 Structure (feature first)
+### 3.1 Structure (MVVM, feature first)
 
 ```
 app/lib/
   main.dart
   core/
     config/      AppConfig (exists)
+    di/          get_it setup; calls each feature's registration
     theme/       from design/build/lovbuds_theme.dart
     router/      routes and guards
     supabase/    client, token callback
     errors/      server error codes -> plain messages
-    widgets/     buttons, cards, tags, empty and error states
+  shared/
+    domain/      Result, Failure, view state (loading, data, error)
+    ui/          buttons, cards, tags, empty and error states
   features/
     auth/  onboarding/  letters/  conversations/  picks/
     match/  paywall/  safety/  settings/
-      data/        repository (the only code that talks to Supabase)
-      domain/      plain models
-      presentation/ screens and their controllers
+      data/         repository (the only code that talks to Supabase)
+      domain/       plain models, repository interface
+      application/  ChangeNotifier controllers
+      view/         screens and widgets
+      <feature>_registration.dart
 ```
 
-**(proposed)** State: Riverpod. Routing: go_router. Models: plain Dart classes. No local database in v1; only the letter draft is saved on the phone.
+### 3.2 Layers and state
 
-Packages: `supabase_flutter`, `firebase_core`, `firebase_auth`, `firebase_messaging`, `flutter_riverpod`, `go_router`, `purchases_flutter`, and `google_fonts` (present).
+View → controller (`ChangeNotifier`, rebuilds through `ListenableBuilder`) → repository → Supabase. Views never call Supabase directly.
 
-### 3.2 Layers
+- Controllers expose one shared loading / data / error type.
+- Repositories return `Result` (`Ok` or `Err` with a `Failure`), not exceptions.
+- DI: `get_it` (`sl`), registered by hand in each feature's registration file. No `injectable`.
+- No BLoC, Riverpod, `freezed` or code generation. No local database; only the letter draft is saved on the phone (`shared_preferences`).
+- Tests: controllers with fake repositories, widget tests, `mocktail`.
 
-Screen → controller (Riverpod notifier: loading, data, error) → repository → Supabase. Screens never call Supabase directly. Repositories have fakes for widget tests.
+Packages: `supabase_flutter`, `firebase_core`, `firebase_auth`, `firebase_messaging`, `firebase_crashlytics`, `get_it`, `go_router`, `purchases_flutter`, `image_picker`, `shared_preferences`, `google_fonts` (present); `mocktail` for tests. The liveness package follows the vendor choice.
+
+The pattern follows the Sunshine parent app, without its extra packages, design system or text rules.
 
 ### 3.3 Navigation
 
